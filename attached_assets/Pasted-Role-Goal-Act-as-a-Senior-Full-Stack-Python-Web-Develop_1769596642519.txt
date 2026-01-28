@@ -1,0 +1,45 @@
+Role & Goal
+
+Act as a Senior Full-Stack Python & Web Developer. Build a modern, high-performance web application called "WikiContrib Finder". The app's purpose is to fetch and display all Wikimedia articles created by a specific user, categorized into two distinct lists:
+
+    Regular Creations: Articles started from scratch.
+
+    Translations: Articles created using the Content Translation tool.
+
+Tech Stack (Zero Cost & GitHub Hosting Friendly)
+
+    Frontend: HTML5, Tailwind CSS, and Lucide Icons (via CDN for simplicity).
+
+    Backend/Logic: Python with PyScript or Pyodide (to allow hosting on GitHub Pages without a server) OR a clean Flask/FastAPI structure if I decide to use a free tier like Vercel/Render. Prioritize a Single Page Application (SPA) architecture.
+
+    Data Source: Wikimedia Action API (https://www.mediawiki.org/w/api.php).
+
+Core Features & Logic
+
+    Search Bar: Input for Wikimedia username and a dropdown for the specific language project (e.g., fr.wikipedia, en.wikipedia).
+
+    Categorization Engine: - Use the usercontribs API module with ucshow=new to find created pages.
+
+        Crucial: To distinguish translations, check the tags or comment fields for keywords like "ContentTranslation" or "CX".
+
+    UI/UX:
+
+        Clean, minimalist "Wiki-style" modern interface.
+
+        Two clear tabs/columns: "Standard Articles" vs "Translated Articles".
+
+        Counters for each category.
+
+        Links to the live articles.
+
+        Loading states with a spinner.
+
+Implementation Instructions
+
+    Modular Code: Separate the API logic, the UI rendering, and the state management.
+
+    Error Handling: Gracefully handle "User not found" or "No contributions" scenarios.
+
+    Deployment Ready: Ensure the project includes a README.md and a requirements.txt. If using PyScript, provide a single index.html that runs everything.
+
+    "Surprise me with a sleek, responsive design and robust Python logic that handles API pagination (to get ALL articles, not just the last 50)."
