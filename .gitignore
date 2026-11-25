@@ -1,6 +1,7 @@
-node_modules
-dist
+node_modules/
 .DS_Store
-server/public
-vite.config.ts.*
-*.tar.gz
+# Aucun export réel dans le dépôt
+*.csv
+*.xlsx
+*.xls
+!shared/fixtures/**

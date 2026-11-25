@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WikiContrib Finder — créations et traductions d’un contributeur Wikimedia</title>
+  <meta name="description" content="Liste les pages créées par un compte Wikimedia et sépare créations directes et traductions (outil de traduction de contenu). Tout se passe dans le navigateur.">
+  <script>
+    // Applique le thème avant le premier affichage (pas de flash de couleurs).
+    (function () {
+      try {
+        var t = localStorage.getItem('wcf-theme');
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.dataset.theme = t;
+      } catch (e) { document.documentElement.dataset.theme = 'light'; }
+    })();
+  </script>
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23175a8c'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='20' fill='white' text-anchor='middle'%3EW%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+  <a class="skip" href="#resultats">Aller aux résultats</a>
+  <header class="top">
+    <div class="wrap top-inner">
+      <h1><span class="logo" aria-hidden="true">W</span> WikiContrib Finder</h1>
+      <button id="theme" class="ghost" type="button" aria-label="Changer de thème">◐ Thème</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <p class="lead" id="about"></p>
+
+    <form id="search" class="card" novalidate>
+      <div class="field">
+        <label for="user">Nom d’utilisateur</label>
+        <input id="user" name="user" autocomplete="off" spellcheck="false" required placeholder="ex. : Abla Exemple">
+      </div>
+      <div class="field">
+        <label for="project">Projet</label>
+        <select id="project" name="project"></select>
+      </div>
+      <div class="field">
+        <label for="ns">Espace de noms</label>
+        <select id="ns" name="ns">
+          <option value="auto">Par défaut (selon le projet)</option>
+          <option value="">Tous</option>
+        </select>
+      </div>
+      <button id="go" type="submit">Rechercher</button>
+    </form>
+
+    <div id="status" role="status" aria-live="polite"></div>
+
+    <section id="resultats" tabindex="-1" hidden>
+      <div class="res-head">
+        <h2 id="res-title"></h2>
+        <div class="actions">
+          <button id="csv" type="button" class="ghost">Exporter CSV</button>
+          <button id="share" type="button" class="ghost">Copier le lien</button>
+          <button type="button" class="ghost" onclick="window.print()">Imprimer</button>
+        </div>
+      </div>
+      <div id="warn" class="warn" hidden></div>
+      <dl class="stats" id="stats"></dl>
+
+      <div class="toolbar">
+        <div role="tablist" aria-label="Catégories" class="tabs" id="tabs"></div>
+        <label class="inline">Filtrer <input id="q" type="search" placeholder="titre…"></label>
+        <label class="inline">Trier
+          <select id="sort">
+            <option value="date-desc">Plus récentes</option>
+            <option value="date-asc">Plus anciennes</option>
+            <option value="title">Titre (A→Z)</option>
+          </select>
+        </label>
+      </div>
+      <div id="panel" role="tabpanel"></div>
+    </section>
+
+    <details class="card info">
+      <summary>Méthode et limites</summary>
+      <p id="method"></p>
+      <p id="limits"></p>
+    </details>
+  </main>
+
+  <footer class="wrap foot">
+    <p>Données : API Wikimedia, sous licence CC BY-SA. Outil libre, sans pistage ni historique de recherche.
+      <a id="repo" href="#">Code source</a></p>
+  </footer>
+
+  <script type="module" src="assets/app.js"></script>
+</body>
+</html>
